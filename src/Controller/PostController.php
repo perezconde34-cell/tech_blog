@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Comment;
+use App\Entity\Post;
+use App\Form\CommentType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Config\Doctrine\Orm\EntityManagerConfig;
+
+final class PostController extends AbstractController
+{
+    #[Route('/post/{id}', name: 'app_post_show', methods:['GET','POST'])]
+    public function show(Post $post,Request $request,EntityManagerInterface $entityManager): Response
+    {
+        $comment = new Comment();
+        $commentForm = $this->createForm(CommentType::class, $comment);
+
+        return $this->render('post/show.html.twig', [
+            'post' => $post,
+            'commentForm'=> $commentForm->createView(),
+        ]);
+    }
+}

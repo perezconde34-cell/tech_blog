@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{post.title}}{% endblock %}
+
+{% block body %}
+<section>
+
+<h1>{{post.title}}</h1>
+<p>{{post.content}}</p>
+</section>
+<section>
+<h2>Ajouter un coommentaire</h2>
+{{form_start(commentForm)}}
+{{form_widget(commentForm)}}
+<button>{{buton_label|default('save')}}</button>
+{{form_end(commentForm)}}
+</section>
+{% endblock %}
